@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#07060f;color:#f6efe2;overflow:hidden;
+ font-family:"Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","PingFang TC",sans-serif}
+#view{display:block;width:100vw;height:100vh;height:100dvh;object-fit:cover;cursor:grab;touch-action:none}
+#view:active{cursor:grabbing}
+#bar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);
+ display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px;border-radius:14px;
+ background:rgba(10,8,20,.82);max-width:calc(100vw - 20px)}
+#bar form{display:flex;gap:8px}
+#bar input,#bar button{font:inherit;font-size:16px;height:44px;border-radius:9px;border:1px solid #5d5575;
+ background:#1b1730;color:#f6efe2;padding:0 14px}
+#bar input{width:11em;min-width:0}
+#bar button{cursor:pointer;white-space:nowrap}
+#bar button:hover{background:#322a55}
+#bar button.go{background:#e8382d;border-color:#e8382d;font-weight:700}
+#bar button:disabled{opacity:.5;cursor:wait}
+#bar :focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+#tip{position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:8px 16px;border-radius:9px;
+ background:rgba(10,8,20,.82);font-size:15px;transition:opacity .6s;pointer-events:none;max-width:92vw;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="掛滿自訂招牌的台灣夜街動畫"></canvas>
+<div id="tip" role="status">拖曳可以前後走、左右看；點招牌可以開關燈</div>
+<div id="bar">
+ <form id="add"><input id="name" maxlength="12" placeholder="輸入店名或名字" aria-label="招牌文字"><button class="go">掛上去</button></form>
+ <button id="rain">雨：開</button><button id="theme">換色調</button>
+ <button id="png">存圖片</button><button id="gif">存 GIF</button>
+</div>
+<script id="cfg" type="application/json">__CONFIG__</script>
+<script>
+__ENGINE__
+</script>
+</body>
+</html>
