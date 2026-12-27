@@ -1,0 +1,31 @@
+# 用這個 skill 自己產生說明頁的成果圖。只有手動執行，或這個檔案有改動時才會跑。
+name: 產生成果圖
+on:
+  push:
+    paths: [".github/workflows/docs.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    env:
+      NAMES: 阿嬤麵線,不想上班,小美檳榔,貓咪派出所,明天再說,半夜泡麵,CODING,夢想當鋪,老王修車,發呆咖啡,星星卡拉OK,準時下班
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -qy fonts-noto-cjk fonts-noto-cjk-extra
+      - run: |
+          mkdir -p docs
+          python3 scripts/make_street.py --names "$NAMES" --out out/a --export gif,signs --gif-width 560
+          python3 scripts/make_street.py --names "$NAMES" --out out/b --export png --size 960x540 --theme cyber --no-rain --seed 3
+          python3 scripts/make_street.py --names "$NAMES" --out out/c --export png --size 960x540 --theme retro --seed 5
+          cp out/a/street.gif docs/demo.gif
+          cp out/b/street.png docs/cyber.png
+          cp out/c/street.png docs/retro.png
+          for i in 01 02 03 04 05 06 08 09; do cp out/a/signs/${i}_*.png docs/sign-$i.png; done
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || git commit -m "用 skill 產生成果圖"
+          git push
