@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+/neon-street/
+/my-street/
+.DS_Store
